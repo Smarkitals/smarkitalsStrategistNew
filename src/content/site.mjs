@@ -23,7 +23,8 @@ export const site = {
   bookingUrl: '', // Add an approved scheduling link (e.g. Calendly / Zoho Bookings) to show "Book a call"
   inquiryEndpoint: '/api/inquiry',
   turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || '', // optional Cloudflare Turnstile
-  gaId: process.env.GA_ID || '', // optional GA4 measurement ID; no analytics script ships without it
+  gaId: process.env.GA_ID || '', // optional GA4 measurement ID
+  googleAdsId: process.env.GOOGLE_ADS_ID ?? 'AW-11405559033', // Google Ads tag carried over from the previous site
   gscVerification: process.env.GSC_VERIFICATION || '', // optional Search Console HTML-tag token
   defaultOgImage: '/assets/og/default.png',
   logo: '/assets/brand/logo.png', // approved logo; master in brand-source/

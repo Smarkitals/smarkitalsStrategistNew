@@ -121,8 +121,9 @@ export function renderPage(p) {
     graph.push({ '@type': 'BreadcrumbList', itemListElement: p.crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })) });
   if (p.jsonld) graph.push(...p.jsonld);
   const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
-  const ga = site.gaId
-    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${site.gaId}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${site.gaId}',{anonymize_ip:true});</script>`
+  const tagIds = [site.gaId, site.googleAdsId].filter(Boolean);
+  const ga = tagIds.length
+    ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${tagIds[0]}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${tagIds.map((id) => `gtag('config','${id}');`).join('')}</script>`
     : '';
   return `<!doctype html>
 <html lang="en-IN" class="no-js">

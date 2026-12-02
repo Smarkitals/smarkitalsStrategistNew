@@ -1,0 +1,9 @@
+# Netlify: set the site's base directory to the repository root (the previous site built from smarkitalstrate/).
+[build]
+  command = "node build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+# Redirects come from dist/_redirects (generated). Note: the inquiry endpoint in api/ is a Vercel function;
+# on Netlify it must be ported to netlify/functions/ before the form can deliver.

@@ -580,7 +580,7 @@ export function privacy() {
 <h2>5. Retention</h2><p>Inquiry information is kept for as long as needed to respond and for a reasonable period afterwards, unless an engagement begins, in which case the engagement letter governs retention.</p>
 <h2>6. Security</h2><p>We use reasonable technical and organisational measures to protect personal information. No method of transmission over the internet is completely secure.</p>
 <h2>7. Your rights</h2><p>Subject to applicable law, including the Digital Personal Data Protection Act, 2023, you may request access to, correction of or erasure of your personal information, and withdraw consent. Write to us at the address below.</p>
-<h2>8. Cookies</h2><p>The website works without non-essential cookies. If we enable analytics, we will describe the cookies used here and, where required, ask for consent.</p>
+<h2>8. Cookies and advertising measurement</h2><p>We use the Google tag (gtag.js) to measure the effectiveness of our Google Ads campaigns, for example whether a visit from an advertisement leads to an inquiry. Google may set cookies for this purpose. We do not send your name, email address, phone number or message to Google. You can manage advertising personalisation in your Google account settings and block cookies in your browser.</p>
 <h2>9. Third-party websites</h2><p>This website links to other websites, including those of Smarkitals Group, Smarkitals Technologies and Mel Milap Foundation. Their privacy practices are governed by their own policies.</p>
 <h2>10. Contact</h2><p>Questions or requests: <a href="mailto:${site.email}">${site.email}</a>, or write to ${esc(site.legalName)} at the address above.</p>
 </div></section>`;
