@@ -20,7 +20,7 @@ Items are marked `CONFIRM` in the source where they appear.
 - [ ] Review the boundary notes on Finance, Tax, HR, Assurance, Family Office and NPO pages. These cover what Strategist prepares or coordinates and what is reserved for Chartered Accountants, advocates or SEBI-registered advisers. They must match your actual delivery arrangements and engagement letters.
 - [ ] Indicative durations and the revenue band on solution pages (for example "₹5 crore to ₹250 crore", "3–4 weeks")
 - [ ] The response time promised on the contact page ("within two working days")
-- [ ] Booking page (`/book/`): meeting types (30/45/60 min), Monday–Saturday 10:00–18:00 IST time windows, in-person meetings at the Ghaziabad office, confirmation "within one working day". These are set in `BOOKING` in `src/lib/pages.mjs` and `api/inquiry.js`.
+- [ ] Booking page (`/book/`): meeting types (30/45/60 min), Monday–Saturday 10:00–18:00 IST time windows, in-person meetings (location not published; shared when confirming), confirmation "within one working day". These are set in `BOOKING` in `src/lib/pages.mjs` and `api/inquiry.js`.
 - [ ] All walkthroughs and industry examples are labelled *Illustrative example*. Replace them with approved real case studies (starting situation, scope, deliverables, approved outcomes, written client permission) when available.
 - [ ] Testimonials and client references: none are published. Add them only with written permission.
 

@@ -616,7 +616,7 @@ export const BOOKING = {
   modes: [
     { id: 'video', label: 'Video call' },
     { id: 'phone', label: 'Phone call' },
-    { id: 'in-person', label: 'In person, Ghaziabad office' },
+    { id: 'in-person', label: 'In person' },
   ],
   slots: ['10:00–11:00', '11:30–12:30', '14:00–15:00', '15:30–16:30', '17:00–18:00'],
 };
@@ -663,9 +663,9 @@ ${pageHead({ eyebrow: 'Book an appointment', h1: 'Book a consultation with an en
   </form>
   <aside class="contact-aside">
     ${site.bookingUrl ? `<div class="contact-block"><h2>Prefer to pick a live slot?</h2><p>See real-time availability and book instantly in our scheduling calendar.</p><p>${ext(site.bookingUrl, 'Open the booking calendar', 'btn btn-ghost', 'booking')}</p></div>` : ''}
-    <div class="contact-block"><h2>How booking works</h2><ol class="next-steps"><li>Send your preferred date and time.</li><li>We confirm the slot, or offer the nearest alternative, by email within one working day.</li><li>You receive a calendar invitation with the video link, dial-in or office directions.</li></ol></div>
+    <div class="contact-block"><h2>How booking works</h2><ol class="next-steps"><li>Send your preferred date and time.</li><li>We confirm the slot, or offer the nearest alternative, by email within one working day.</li><li>You receive a calendar invitation with the video link, dial-in or meeting details.</li></ol></div>
     <div class="contact-block"><h2>Before the call</h2><p>No preparation is required. If it is convenient, have your latest monthly figures or the document you want to discuss to hand.</p><p>Initial conversations are free and carry no obligation.</p></div>
-    <div class="contact-block"><h2>Office hours</h2><p>Monday to Saturday, 10:00 to 18:00 IST</p><address>${esc(site.address.street)}<br>${esc(site.address.locality)}, ${esc(site.address.region)} ${esc(site.address.postalCode)}</address><p><a href="mailto:${site.email}">${site.email}</a><br>${site.phones.map((p) => `<a href="tel:${p.tel}">${p.display}</a>`).join('<br>')}</p></div>
+    <div class="contact-block"><h2>Office hours</h2><p>Monday to Saturday, 10:00 to 18:00 IST</p><p><a href="mailto:${site.email}">${site.email}</a><br>${site.phones.map((p) => `<a href="tel:${p.tel}">${p.display}</a>`).join('<br>')}</p></div>
   </aside>
 </div></section>`;
   return {
