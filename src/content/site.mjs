@@ -8,17 +8,17 @@ export const site = {
   locale: 'en_IN',
   email: 'info@smarkitals.in', // CONFIRM: privacy policy on the old site used info@smarkitals.com
   phones: [
-    { display: '+91 98918 94129', tel: '+919891894129' }, // CONFIRM
-    { display: '+91 76782 55626', tel: '+917678255626' }, // CONFIRM
+    { display: '+91 97739 46072', tel: '+919773946072' }, // updated 2 December 2026
   ],
-  whatsapp: '', // CONFIRM: old contact page used wa.me/919310624966; left blank until approved
+  whatsapp: '',
   address: {
-    street: 'Unit A-908, Royal Garden, Shalimar City',
-    locality: 'Ghaziabad',
+    street: 'H-209, Sector 63',
+    locality: 'Noida',
+    district: 'Gautam Buddha Nagar',
     region: 'Uttar Pradesh',
-    postalCode: '201005',
+    postalCode: '201301',
     country: 'IN',
-  }, // CONFIRM
+  }, // updated 2 December 2026
   linkedin: 'https://www.linkedin.com/company/smarkitals-strategist-llp/',
   bookingUrl: '', // Add an approved scheduling link (e.g. Calendly / Zoho Bookings) to show "Book a call"
   inquiryEndpoint: '/api/inquiry',

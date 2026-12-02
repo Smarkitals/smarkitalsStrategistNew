@@ -81,7 +81,7 @@ function footerHTML() {
       ${wordmark('wm-light', 'Smarkitals Strategist')}
       <p>${esc(site.legalName)} is the business advisory, management consulting and managed services practice of Smarkitals Group.</p>
       <address>
-        ${esc(site.address.street)}, ${esc(site.address.locality)}, ${esc(site.address.region)} ${esc(site.address.postalCode)}, India<br>
+        ${esc(site.address.street)}, ${esc(site.address.locality)}, ${esc(site.address.district)}, ${esc(site.address.region)} ${esc(site.address.postalCode)}, India<br>
         <a href="mailto:${site.email}">${site.email}</a><br>
         ${site.phones.map((p) => `<a href="tel:${p.tel}">${p.display}</a>`).join(' · ')}
       </address>

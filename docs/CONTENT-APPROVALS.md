@@ -3,9 +3,11 @@
 Items are marked `CONFIRM` in the source where they appear.
 
 ## Entity and contact details (`src/content/site.mjs`)
-- [ ] Legal name "Smarkitals Strategist LLP" and the registered address (Unit A-908, Royal Garden, Shalimar City, Ghaziabad, UP 201005)
+- [x] Office address updated 2 December 2026: H-209, Sector 63, Noida, Gautam Buddha Nagar, Uttar Pradesh 201301
+- [ ] Legal name "Smarkitals Strategist LLP", and whether the registered office (for the privacy policy) is the same address
 - [ ] The primary inbox: `info@smarkitals.in` or `info@smarkitals.com`
-- [ ] Phone numbers to publish (the footer and contact page currently differ), and whether to show a WhatsApp number
+- [x] Phone updated 2 December 2026: +91 97739 46072 (the only number published)
+- [ ] Whether to show a WhatsApp number
 - [ ] Booking link, if there is one (for example Calendly or Zoho Bookings)
 - [ ] The LinkedIn company URL
 
