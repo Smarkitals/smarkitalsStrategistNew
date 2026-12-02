@@ -12,6 +12,14 @@ A statically generated website for Smarkitals Strategist LLP. Every public page 
 | URL migration map | `docs/url-migration-map.csv` (generated) and `src/content/redirects.mjs` (source) |
 | Audit, approvals, launch checklist | `docs/AUDIT.md`, `docs/CONTENT-APPROVALS.md`, `docs/LAUNCH-CHECKLIST.md` |
 
+## Brand assets
+
+The approved logo master is `brand-source/smarkitals-strategist-logo-original.png`. Run `python3 scripts/brand.py` (needs Pillow) to regenerate `src/assets/brand/` (logo, logo-light, logo-512, icon-512, apple-touch-icon) and `src/public/` (favicon.ico, favicon-48.png). Then run `npm run og`.
+
+## Booking
+
+`/book/` sends an appointment *request* (call type, mode, date, IST time window) through the same `/api/inquiry` endpoint, tagged `kind: booking`, with emails titled "Appointment request". The page tells visitors that the slot is confirmed by email. If you set `bookingUrl` in `site.mjs` to an approved scheduler (Calendly, Zoho Bookings), the page also offers live self-booking. GA4 event: `booking_request`.
+
 ## Commands
 
 ```bash

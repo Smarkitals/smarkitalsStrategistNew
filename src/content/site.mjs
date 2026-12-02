@@ -26,7 +26,7 @@ export const site = {
   gaId: process.env.GA_ID || '', // optional GA4 measurement ID; no analytics script ships without it
   gscVerification: process.env.GSC_VERIFICATION || '', // optional Search Console HTML-tag token
   defaultOgImage: '/assets/og/default.png',
-  logo: '/assets/brand/smarkitals-strategist-wordmark.svg',
+  logo: '/assets/brand/logo.png', // approved logo; master in brand-source/
 };
 
 // Sister entities. Strategist owns advisory content; link out for everything else.

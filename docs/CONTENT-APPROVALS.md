@@ -20,6 +20,7 @@ Items are marked `CONFIRM` in the source where they appear.
 - [ ] Review the boundary notes on Finance, Tax, HR, Assurance, Family Office and NPO pages. These cover what Strategist prepares or coordinates and what is reserved for Chartered Accountants, advocates or SEBI-registered advisers. They must match your actual delivery arrangements and engagement letters.
 - [ ] Indicative durations and the revenue band on solution pages (for example "₹5 crore to ₹250 crore", "3–4 weeks")
 - [ ] The response time promised on the contact page ("within two working days")
+- [ ] Booking page (`/book/`): meeting types (30/45/60 min), Monday–Saturday 10:00–18:00 IST time windows, in-person meetings at the Ghaziabad office, confirmation "within one working day". These are set in `BOOKING` in `src/lib/pages.mjs` and `api/inquiry.js`.
 - [ ] All walkthroughs and industry examples are labelled *Illustrative example*. Replace them with approved real case studies (starting situation, scope, deliverables, approved outcomes, written client permission) when available.
 - [ ] Testimonials and client references: none are published. Add them only with written permission.
 
@@ -27,7 +28,8 @@ Items are marked `CONFIRM` in the source where they appear.
 - [ ] The privacy policy and terms are **drafts written for this site** and need legal review (DPDP Act 2023 wording, jurisdiction, retention). Set the "Last updated" dates.
 
 ## Brand and imagery
-- [ ] The approved logo. A typographic placeholder mark is used for now. Replace `src/public/favicon.svg`, the `wordmark()` markup in `src/lib/ui.mjs` and `src/assets/brand/logo-512.png`.
+- [x] Logo supplied on 2 December 2026 (`brand-source/smarkitals-strategist-logo-original.png`). `scripts/brand.py` generates the header/footer logos, favicon and app icon. A vector (SVG) master would give sharper edges at large sizes.
+- [ ] Favicon and app icon: a "Ki" monogram with the yellow dot, cut from the logo. Confirm it, or supply an approved icon.
 - [ ] Photography for `about-team` and the five `industry-<slug>` slots: licensed or original business, workplace and industrial photos (JPEG, 1200×900, plus an 800px version)
 - [ ] Palette: navy #0F1B2D, ivory #F7F3EA and brass #C0955A / #855D22 can be adjusted in `:root` in `site.css`
 

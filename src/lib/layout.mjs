@@ -54,7 +54,7 @@ function navHTML(current) {
     <li class="nav-item has-drop"><a class="nav-link" href="/about/"${isActive('/about/')}>About</a><button class="drop-toggle" type="button" aria-expanded="false" aria-controls="drop-about"><span class="sr-only">Show about pages</span><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
       <div class="drop" id="drop-about" data-dropdown><ul><li><a href="/about/">About Strategist</a></li><li><a href="/leadership/">Leadership</a></li><li>${ext(entities.group.url, 'Smarkitals Group', '', 'smarkitalsgroup.com')}</li></ul></div></li>
   </ul>
-  <div class="nav-mobile-extra"><a class="btn btn-primary btn-block" href="/contact/" data-cta="nav-mobile">Get in touch</a><p class="nav-contact"><a href="mailto:${site.email}">${site.email}</a></p></div>
+  <div class="nav-mobile-extra"><a class="btn btn-primary btn-block" href="/contact/" data-cta="nav-mobile">Get in touch</a><a class="btn btn-ghost btn-block" href="/book/" data-cta="nav-mobile-book">Book an appointment</a><p class="nav-contact"><a href="mailto:${site.email}">${site.email}</a></p></div>
 </nav>`;
 }
 
@@ -65,6 +65,7 @@ function headerHTML(current) {
     ${navHTML(current)}
     <div class="header-actions">
       <a class="icon-btn" href="/search/" data-search-open aria-label="Search the site">${icon('search')}</a>
+      <a class="header-book" href="/book/" data-cta="header-book">Book a call</a>
       <a class="btn btn-primary header-cta" href="/contact/" data-cta="header">Get in touch</a>
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle><span class="sr-only">Menu</span><span class="burger" aria-hidden="true"></span></button>
     </div>
@@ -77,7 +78,7 @@ function footerHTML() {
   return `<footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      ${wordmark('wm-light')}
+      ${wordmark('wm-light', 'Smarkitals Strategist')}
       <p>${esc(site.legalName)} is the business advisory, management consulting and managed services practice of Smarkitals Group.</p>
       <address>
         ${esc(site.address.street)}, ${esc(site.address.locality)}, ${esc(site.address.region)} ${esc(site.address.postalCode)}, India<br>
@@ -88,7 +89,7 @@ function footerHTML() {
     <div><p class="footer-h">Services</p><ul>${services.map((s) => `<li><a href="/services/${s.slug}/">${esc(s.navName || s.name)}</a></li>`).join('')}</ul></div>
     <div><p class="footer-h">Engagements</p><ul>${solutions.slice(0, 6).map((s) => `<li><a href="/solutions/${s.slug}/">${esc(s.name)}</a></li>`).join('')}<li><a href="/solutions/">All solutions</a></li></ul>
       <p class="footer-h">Industries</p><ul>${industries.map((s) => `<li><a href="/industries/${s.slug}/">${esc(s.name)}</a></li>`).join('')}</ul></div>
-    <div><p class="footer-h">Firm</p><ul><li><a href="/about/">About</a></li><li><a href="/leadership/">Leadership</a></li><li><a href="/insights/">Insights</a></li><li><a href="/tools/">Tools</a></li><li><a href="/contact/">Contact</a></li></ul>
+    <div><p class="footer-h">Firm</p><ul><li><a href="/about/">About</a></li><li><a href="/leadership/">Leadership</a></li><li><a href="/insights/">Insights</a></li><li><a href="/tools/">Tools</a></li><li><a href="/contact/">Contact</a></li><li><a href="/book/">Book an appointment</a></li></ul>
       <p class="footer-h">Smarkitals Group</p><ul class="footer-ext">
         <li>${ext(entities.group.url, 'Smarkitals Group', '', 'smarkitalsgroup.com')}</li>
         <li>${ext(entities.tech.url, 'Smarkitals Technologies', '', 'smarkitalstech.com')}</li>
@@ -147,10 +148,11 @@ ${robots.startsWith('noindex') ? '' : `<link rel="canonical" href="${canonical}"
 <meta name="twitter:description" content="${esc(og.description)}">
 <meta name="twitter:image" content="${abs(og.image)}">
 <meta name="twitter:image:alt" content="${esc(og.alt)}">
-<meta name="theme-color" content="#0f1b2d">
+<meta name="theme-color" content="#08334d">
 ${site.gscVerification ? `<meta name="google-site-verification" content="${esc(site.gscVerification)}">` : ''}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/assets/brand/logo-512.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/site.css?v=${p.buildId}">
 <script>document.documentElement.className='js'</script>
 <script type="application/ld+json">${ld}</script>

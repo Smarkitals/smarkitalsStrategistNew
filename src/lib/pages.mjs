@@ -521,6 +521,7 @@ ${pageHead({ eyebrow: 'Contact', h1: 'Discuss your business needs', lede: 'Tell 
   </form>
   <aside class="contact-aside">
     <div class="contact-block"><h2>Contact details</h2><p><a href="mailto:${site.email}">${site.email}</a></p><p>${site.phones.map((p) => `<a href="tel:${p.tel}">${p.display}</a>`).join('<br>')}</p><address>${esc(site.legalName)}<br>${esc(site.address.street)}<br>${esc(site.address.locality)}, ${esc(site.address.region)} ${esc(site.address.postalCode)}<br>India</address>${site.bookingUrl ? `<p>${ext(site.bookingUrl, 'Book a call', 'btn btn-ghost', 'booking')}</p>` : ''}</div>
+    <div class="contact-block"><h2>Prefer to book a time?</h2><p>Choose a call type, date and time slot and we will confirm by email.</p><p><a class="btn btn-ghost" href="/book/" data-cta="contact-book">Book an appointment</a></p></div>
     <div class="contact-block"><h2>What happens next</h2><ol class="next-steps"><li>We read your note and assign an engagement lead.</li><li>We arrange a 30–45 minute call to understand the situation.</li><li>If there is a fit, we send a written proposal with scope, deliverables, timeline and fees.</li></ol></div>
     <div class="contact-block"><h2>Looking for another Smarkitals entity?</h2><p><strong>Software, SaaS or technology implementation:</strong> ${ext(entities.tech.url, 'Smarkitals Technologies', '', 'smarkitalstech.com')}</p><p><strong>Partnering, volunteering or supporting social impact work:</strong> ${ext(entities.foundation.url, 'Mel Milap Foundation', '', 'melmilapfoundation.com')}</p><p><strong>Group overview:</strong> ${ext(entities.group.url, 'Smarkitals Group', '', 'smarkitalsgroup.com')}</p></div>
   </aside>
@@ -604,8 +605,79 @@ export function terms() {
   return { path: '/terms/', type: 'policy', h1: 'Terms of use', seo: { title: 'Terms of Use | Smarkitals Strategist LLP', description: 'Terms that apply to your use of the Smarkitals Strategist LLP website, its articles, tools and calculators.', intent: 'Navigational: policy', phrase: 'Smarkitals terms of use' }, crumbs: [HOME, { name: 'Terms', path: '/terms/' }], ogKey: 'home', body, search: { kind: 'Page', keywords: ['terms', 'conditions', 'legal'] } };
 }
 
+
+// -------------------------------------------------- BOOK AN APPOINTMENT
+export const BOOKING = {
+  meetings: [
+    { id: 'intro-30', label: 'Introductory call', length: '30 minutes', text: 'A first conversation to understand your situation and whether we are the right fit.' },
+    { id: 'discovery-45', label: 'Discovery session', length: '45 minutes', text: 'A structured discussion of a specific problem with an engagement lead, so we can propose a scope.' },
+    { id: 'proposal-60', label: 'Proposal walkthrough', length: '60 minutes', text: 'For clients who have received a proposal and want to review scope, deliverables and timelines.' },
+  ],
+  modes: [
+    { id: 'video', label: 'Video call' },
+    { id: 'phone', label: 'Phone call' },
+    { id: 'in-person', label: 'In person, Ghaziabad office' },
+  ],
+  slots: ['10:00–11:00', '11:30–12:30', '14:00–15:00', '15:30–16:30', '17:00–18:00'],
+};
+
+export function book() {
+  const opt = (v, l) => `<option value="${v}">${esc(l)}</option>`;
+  const body = `
+${pageHead({ eyebrow: 'Book an appointment', h1: 'Book a consultation with an engagement lead', lede: 'Choose the type of conversation, how you would like to meet and a time that suits you. We confirm every appointment by email within one working day.' })}
+<section class="section"><div class="wrap book-grid">
+  <form class="inquiry booking" id="booking" action="${site.inquiryEndpoint}" method="post" novalidate data-inquiry data-kind="booking">
+    <input type="hidden" name="kind" value="booking">
+    <fieldset class="field-wide book-step"><legend><span class="q-num">Step 1</span> What would you like to discuss?</legend>
+      <div class="opt-grid opt-grid-3">${BOOKING.meetings.map((m, i) => `<label class="opt opt-card"><input type="radio" name="meeting" value="${m.id}"${i === 0 ? ' checked' : ''}><span><strong>${esc(m.label)}</strong><em>${esc(m.length)}</em><small>${esc(m.text)}</small></span></label>`).join('')}</div>
+      <div class="field"><label for="f-interest">Topic <span class="req" aria-hidden="true">*</span></label>
+      <select id="f-interest" name="interest" required aria-describedby="f-interest-err f-route">
+        <option value="">Choose one</option>
+        <optgroup label="Service domains">${services.map((s) => opt(`service:${s.slug}`, s.name)).join('')}</optgroup>
+        <optgroup label="Engagements">${solutions.map((s) => opt(`solution:${s.slug}`, s.name)).join('')}</optgroup>
+        <optgroup label="Other">${opt('general:not-sure', 'Not sure yet')}${opt('route:technology', 'Software, SaaS or technology implementation')}${opt('route:foundation', 'Mel Milap Foundation: partnering, volunteering or support')}</optgroup>
+      </select><p class="err" id="f-interest-err" hidden></p><div class="route-note" id="f-route" data-route-note aria-live="polite"></div></div>
+    </fieldset>
+    <fieldset class="field-wide book-step"><legend><span class="q-num">Step 2</span> How and when?</legend>
+      <div class="seg seg-wide" role="radiogroup" aria-label="Meeting mode">${BOOKING.modes.map((m, i) => `<label><input type="radio" name="mode" value="${m.id}"${i === 0 ? ' checked' : ''}><span>${esc(m.label)}</span></label>`).join('')}</div>
+      <div class="book-when">
+        <div class="field"><label for="f-date">Preferred date <span class="req" aria-hidden="true">*</span></label><input id="f-date" name="date" type="date" required aria-describedby="f-date-help f-date-err" data-booking-date><p class="help" id="f-date-help">Monday to Saturday, up to six weeks ahead.</p><p class="err" id="f-date-err" hidden></p></div>
+        <div class="field"><span class="label" id="f-slot-label">Preferred time (IST) <span class="req" aria-hidden="true">*</span></span><div class="slot-grid" role="radiogroup" aria-labelledby="f-slot-label" aria-describedby="f-slot-err">${BOOKING.slots.map((t, i) => `<label class="slot"><input type="radio" name="slot" value="${t}"><span>${t}</span></label>`).join('')}</div><p class="err" id="f-slot-err" hidden></p></div>
+      </div>
+      <div class="field"><label for="f-alt">Alternative times <span class="opt-label">(optional)</span></label><input id="f-alt" name="alternative" maxlength="200" placeholder="For example: any weekday morning next week"></div>
+    </fieldset>
+    <fieldset class="field-wide book-step"><legend><span class="q-num">Step 3</span> Your details</legend>
+      <div class="book-details">
+        <div class="field"><label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" autocomplete="name" required maxlength="120" aria-describedby="f-name-err"><p class="err" id="f-name-err" hidden></p></div>
+        <div class="field"><label for="f-email">Work email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required maxlength="160" aria-describedby="f-email-err"><p class="err" id="f-email-err" hidden></p></div>
+        <div class="field"><label for="f-phone">Phone <span class="opt-label">(required for phone calls)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" aria-describedby="f-phone-err"><p class="err" id="f-phone-err" hidden></p></div>
+        <div class="field"><label for="f-org">Organisation <span class="req" aria-hidden="true">*</span></label><input id="f-org" name="organisation" autocomplete="organization" required maxlength="160" aria-describedby="f-org-err"><p class="err" id="f-org-err" hidden></p></div>
+      </div>
+      <div class="field"><label for="f-msg">What would you like to cover? <span class="req" aria-hidden="true">*</span></label><textarea id="f-msg" name="message" rows="4" required minlength="20" maxlength="2000" aria-describedby="f-msg-err"></textarea><p class="err" id="f-msg-err" hidden></p></div>
+    </fieldset>
+    <div class="hp" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="source" value=""><input type="hidden" name="ts" value="">
+    ${site.turnstileSiteKey ? `<div class="cf-turnstile" data-sitekey="${site.turnstileSiteKey}"></div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>` : ''}
+    <div class="field field-wide consent"><label class="check"><input type="checkbox" name="consent" value="yes" required aria-describedby="f-consent-err"><span>I agree that Smarkitals Strategist LLP may contact me to confirm this appointment, as described in the <a href="/privacy/">privacy policy</a>.</span></label><p class="err" id="f-consent-err" hidden></p></div>
+    <div class="field-wide form-actions"><button class="btn btn-primary btn-lg" type="submit" data-submit>Request appointment</button><p class="form-status" role="status" aria-live="polite" data-status></p></div>
+  </form>
+  <aside class="contact-aside">
+    ${site.bookingUrl ? `<div class="contact-block"><h2>Prefer to pick a live slot?</h2><p>See real-time availability and book instantly in our scheduling calendar.</p><p>${ext(site.bookingUrl, 'Open the booking calendar', 'btn btn-ghost', 'booking')}</p></div>` : ''}
+    <div class="contact-block"><h2>How booking works</h2><ol class="next-steps"><li>Send your preferred date and time.</li><li>We confirm the slot, or offer the nearest alternative, by email within one working day.</li><li>You receive a calendar invitation with the video link, dial-in or office directions.</li></ol></div>
+    <div class="contact-block"><h2>Before the call</h2><p>No preparation is required. If it is convenient, have your latest monthly figures or the document you want to discuss to hand.</p><p>Initial conversations are free and carry no obligation.</p></div>
+    <div class="contact-block"><h2>Office hours</h2><p>Monday to Saturday, 10:00 to 18:00 IST</p><address>${esc(site.address.street)}<br>${esc(site.address.locality)}, ${esc(site.address.region)} ${esc(site.address.postalCode)}</address><p><a href="mailto:${site.email}">${site.email}</a><br>${site.phones.map((p) => `<a href="tel:${p.tel}">${p.display}</a>`).join('<br>')}</p></div>
+  </aside>
+</div></section>`;
+  return {
+    path: '/book/', type: 'contact', h1: 'Book a consultation with an engagement lead',
+    seo: { title: 'Book a Consultation | Smarkitals Strategist', description: 'Request a free introductory call, discovery session or proposal walkthrough with a Smarkitals Strategist engagement lead, by video, phone or in person.', intent: 'Transactional: ready to schedule a consultation', phrase: 'book a business consultation', secondary: ['business consultant appointment', 'schedule a call with a consultant'] },
+    crumbs: [HOME, { name: 'Contact', path: '/contact/' }, { name: 'Book an appointment', path: '/book/' }], ogKey: 'book', body, scripts: ['/assets/js/form.js'],
+    search: { kind: 'Page', keywords: ['book', 'booking', 'appointment', 'schedule', 'meeting', 'call', 'consultation', 'book a call', 'calendar'] },
+  };
+}
+
 export const allPages = () => [
   home(), about(), leadership(), servicesIndex(), ...services.map(servicePage), solutionsIndex(), ...solutions.map(solutionPage),
   industriesIndex(), ...industries.map(industryPage), insightsIndex(), ...posts.map(insightPage), toolsIndex(), diagnosticPage(), calculatorPage(), wcPage(), erpPage(),
-  contact(), thankYou(), searchPage(), privacy(), terms(), notFound(),
+  contact(), book(), thankYou(), searchPage(), privacy(), terms(), notFound(),
 ];
