@@ -31,7 +31,7 @@ Items are marked `CONFIRM` in the source where they appear.
 - [x] Logo supplied on 2 December 2026 (`brand-source/smarkitals-strategist-logo-original.png`). `scripts/brand.py` generates the header/footer logos, favicon and app icon. A vector (SVG) master would give sharper edges at large sizes.
 - [ ] Favicon and app icon: a "Ki" monogram with the yellow dot, cut from the logo. Confirm it, or supply an approved icon.
 - [ ] Photography for `about-team` and the five `industry-<slug>` slots: licensed or original business, workplace and industrial photos (JPEG, 1200×900, plus an 800px version)
-- [ ] Palette: navy #0F1B2D, ivory #F7F3EA and brass #C0955A / #855D22 can be adjusted in `:root` in `site.css`
+- [x] Palette now matches the logo: navy #08334D, yellow #F4C303 (decorative and on navy only), dark gold #7A5C00 for text on ivory, ivory #F7F3EA. Edit in `:root` in `site.css`.
 
 ## Integrations
 - [ ] Inquiry delivery: a CRM webhook and/or Resend credentials, plus the destination inbox
