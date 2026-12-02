@@ -96,6 +96,8 @@ const all = [...legacy.filter((r) => r.old !== '/'), ...extraRedirects]
   .filter((r, i, arr) => arr.findIndex((x) => x.old === r.old) === i);
 const vercel = {
   $schema: 'https://openapi.vercel.sh/vercel.json',
+  framework: null, // plain static build; overrides the previous project's Next.js preset
+  installCommand: 'echo "no dependencies"',
   buildCommand: 'node build.mjs',
   outputDirectory: 'dist',
   cleanUrls: false,
