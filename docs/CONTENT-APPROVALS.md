@@ -1,0 +1,41 @@
+# Content and integration approvals needed before launch
+
+Items are marked `CONFIRM` in the source where they appear.
+
+## Entity and contact details (`src/content/site.mjs`)
+- [ ] Legal name "Smarkitals Strategist LLP" and the registered address (Unit A-908, Royal Garden, Shalimar City, Ghaziabad, UP 201005)
+- [ ] The primary inbox: `info@smarkitals.in` or `info@smarkitals.com`
+- [ ] Phone numbers to publish (the footer and contact page currently differ), and whether to show a WhatsApp number
+- [ ] Booking link, if there is one (for example Calendly or Zoho Bookings)
+- [ ] The LinkedIn company URL
+
+## Leadership (`src/content/people.mjs`)
+- [ ] Sanket Kulshrestha: title "Co-Founder & Managing Partner", the bio, the prior employers (Samvardhana Motherson Group, Reliance Brands Ltd., Deloitte) and the "Founder & CEO, Smarkitals Technologies" line
+- [ ] Manish Kulshrestha: approval to publish the **Founder Emeritus** profile on this site, the title wording, "more than 35 years" and the former organisations. If not approved, set `status: 'draft'`.
+- [ ] Portraits (4:5, at least 800×1000) at `src/assets/img/leadership/<slug>.jpg`
+- [ ] Personal LinkedIn URLs
+- [ ] Practice leads: names, titles, responsibilities, portraits and bios. They stay as `draft` records until approved.
+
+## Claims and professional boundaries
+- [ ] Review the boundary notes on Finance, Tax, HR, Assurance, Family Office and NPO pages. These cover what Strategist prepares or coordinates and what is reserved for Chartered Accountants, advocates or SEBI-registered advisers. They must match your actual delivery arrangements and engagement letters.
+- [ ] Indicative durations and the revenue band on solution pages (for example "₹5 crore to ₹250 crore", "3–4 weeks")
+- [ ] The response time promised on the contact page ("within two working days")
+- [ ] All walkthroughs and industry examples are labelled *Illustrative example*. Replace them with approved real case studies (starting situation, scope, deliverables, approved outcomes, written client permission) when available.
+- [ ] Testimonials and client references: none are published. Add them only with written permission.
+
+## Policies
+- [ ] The privacy policy and terms are **drafts written for this site** and need legal review (DPDP Act 2023 wording, jurisdiction, retention). Set the "Last updated" dates.
+
+## Brand and imagery
+- [ ] The approved logo. A typographic placeholder mark is used for now. Replace `src/public/favicon.svg`, the `wordmark()` markup in `src/lib/ui.mjs` and `src/assets/brand/logo-512.png`.
+- [ ] Photography for `about-team` and the five `industry-<slug>` slots: licensed or original business, workplace and industrial photos (JPEG, 1200×900, plus an 800px version)
+- [ ] Palette: navy #0F1B2D, ivory #F7F3EA and brass #C0955A / #855D22 can be adjusted in `:root` in `site.css`
+
+## Integrations
+- [ ] Inquiry delivery: a CRM webhook and/or Resend credentials, plus the destination inbox
+- [ ] Technology and Foundation routing inboxes, or confirmation that both should go to the Strategist inbox and be forwarded manually
+- [ ] GA4 property ID and a cookie or consent position
+- [ ] Search Console access (DNS)
+
+## Future practices (`src/content/practices-draft.mjs`), kept in draft
+Quality & Operational Excellence · Workplace & Facilities Management · Corporate Learning · Export Readiness · Sustainability & Supplier Readiness. Publish each one once its scope, delivery team and practice lead are approved.

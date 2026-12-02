@@ -1,0 +1,426 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "cleanUrls": false,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/about",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-choose-us",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-choose-us/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms-and-conditions",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms-and-conditions/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/insights/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/insights/",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.smarkitals.in"
+        }
+      ],
+      "destination": "https://smarkitals.in/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/about",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services",
+      "destination": "/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-choose-us",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/why-choose-us/",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacy-policy/",
+      "destination": "/privacy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms-and-conditions/",
+      "destination": "/terms/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team",
+      "destination": "/leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/team/",
+      "destination": "/leadership/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/insights/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/",
+      "destination": "/insights/",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/search/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/contact/thank-you/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/search-index.json",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "smarkitals-strategist-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "smarkitals.in — Smarkitals Strategist LLP website (static, pre-rendered)",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:staging": "STAGING=1 node build.mjs",
+    "og": "node build.mjs && node scripts/og.mjs && node build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "test:redirects": "node scripts/test-redirects.mjs"
+  }
+}
