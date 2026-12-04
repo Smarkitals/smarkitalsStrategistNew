@@ -62,7 +62,9 @@ async function deliver(d, reference) {
   const payload = { reference, receivedAt: new Date().toISOString(), team: route.team, ...d };
   const results = [];
   if (process.env.INQUIRY_WEBHOOK_URL) {
-    const r = await fetch(process.env.INQUIRY_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+    // Accept: application/json makes Formspree answer with JSON (200 on success) instead of a redirect.
+    const _subject = d.kind === 'booking' ? `Appointment request ${reference}: ${d.date} ${d.slot} – ${d.organisation}` : `Website inquiry ${reference}: ${d.interest} – ${d.organisation}`;
+    const r = await fetch(process.env.INQUIRY_WEBHOOK_URL, { method: 'POST', redirect: 'manual', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...payload, _subject }) });
     results.push(r.ok);
   }
   if (process.env.RESEND_API_KEY && route.to && process.env.INQUIRY_FROM) {
